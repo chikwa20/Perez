@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Required - Save A Paw</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<button onclick="window.location.href='{{ url_for('home') }}'" class="back-btn">Back</button>
+<body>
+<div class="center-message">
+    <h2>You must log in to save a dog</h2>
+    <p>If you don't have an account, register first.</p>
+    <div style="margin-top:20px;">
+        <button onclick="window.location.href='{{ url_for('login') }}'" class="btn">Log In</button>
+        <button onclick="window.location.href='{{ url_for('register') }}'" class="btn">Register</button>
+    </div>
+</div>
+</body>
+</html>

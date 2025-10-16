@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Login - Save A Paw</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<button onclick="window.history.back()" class="back-btn">⬅ Back</button>
+
+    <div class="content">
+        <div class="form-container role-container">
+            <h2>Staff Login</h2>
+            {% if error %}
+            <p style="color:red;">{{ error }}</p>
+            {% endif %}
+            <form action="{{ url_for('staff_login') }}" method="POST">
+                <input type="password" name="password" placeholder="Enter Staff Password" required>
+                <button type="submit" class="btn save-btn">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

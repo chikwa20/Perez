@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Save A Paw</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- ✅ TOP-LEFT: ONLY REGISTER BUTTON -->
+    <div class="top-left-buttons">
+        <button onclick="window.location.href='{{ url_for('register') }}'" class="btn">Register</button>
+    </div>
+
+    <header>
+        <div class="nav-right">
+            <button onclick="window.location.href='{{ url_for('about') }}'" class="btn">About Us</button>
+            <button onclick="window.location.href='{{ url_for('contact') }}'" class="btn">Contact</button>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>🐾 Save A Paw</h1>
+        <p>Every paw deserves a loving home</p>
+        <div class="hero-buttons">
+            <!-- ✅ NOW DIRECTS TO LOGIN -->
+            <button onclick="window.location.href='{{ url_for('login') }}'" class="btn save-btn">Save A Dog Now!</button>
+        </div>
+    </div>
+
+    <section class="vision-mission">
+        <div class="container">
+            <h2>Our Vision</h2>
+            <p>To create a compassionate world where every stray and abandoned dog finds a safe, loving, and forever home.</p>
+
+            <h2>Our Mission</h2>
+            <p>Save A Paw is dedicated to rescuing, rehabilitating, and rehoming dogs in need. Through adoption, community education, and compassionate care, we strive to give each paw a second chance at life.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Save A Paw | Made with ❤️ for our furry friends</p>
+    </footer>
+</body>
+</html>

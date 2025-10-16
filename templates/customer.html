@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer - Save A Paw</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<button onclick="window.history.back()" class="back-btn">⬅ Back</button>
+
+<section class="content">
+ <div class="customer-dog-container">
+    {% for dog in dogs %}
+    <div class="customer-dog-card">
+        <h3>{{ dog.name }}</h3>
+        <p>Breed: {{ dog.breed or 'Unknown' }}</p>
+        <p>Gender: {{dog.gender or 'Unknown' }}</p>
+        <p>Age: {{ dog.age or 'N/A' }}</p>
+        <p>{{ dog.description or '' }}</p>
+        <button class="btn save-btn">Adopt Now</button>
+    </div>
+    {% else %}
+    <p>No dogs available! 🐾</p>
+    {% endfor %}
+</div>
+</section>
+</body>
+</html>

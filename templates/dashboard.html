@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Save A Paw</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+
+<button onclick="window.location.href='{{ url_for('logout') }}'" class="back-btn">Logout</button>
+
+<section class="content">
+  <div class="dashboard-wrapper">
+
+    <div class="left-box">
+      <h2>Welcome, {{ username }} 🐶</h2>
+      <h3>Add a Dog</h3>
+      <form action="{{ url_for('add_dog') }}" method="POST">
+        <input type="text" name="name" placeholder="Dog Name" required>
+        <input type="text" name="breed" placeholder="Breed">
+        <input type="text" name="gender" placeholder="Gender">
+        <input type="number" name="age" placeholder="Age">
+        <textarea name="description" placeholder="Description" rows="4"></textarea>
+        <button type="submit" class="btn save-btn">Add Dog</button>
+      </form>
+    </div>
+
+    <div class="right-box">
+      <h2>All Dogs</h2>
+      <div class="dogs-scroll">
+        {% for dog in dogs %}
+        <div class="dog-card">
+          <p><strong>Name:</strong> {{ dog.name }}</p>
+          <p><strong>Breed:</strong> {{ dog.breed or 'Unknown' }}</p>
+            <p><strong>Gender:</strong> {{ dog.gender or 'Unknown' }}</p>
+          <p><strong>Age:</strong> {{ dog.age or 'N/A' }}</p>
+
+
+          <form action="{{ url_for('update_dog', dog_id=dog.id) }}" method="POST" class="inline-form">
+            <input type="text" name="name" value="{{ dog.name }}" placeholder="Name">
+            <input type="text" name="breed" value="{{ dog.breed }}" placeholder="Breed">
+              <input type="text" name="gender" value="{{ dog.gender }}" placeholder="Gender">
+            <input type="number" name="age" value="{{ dog.age }}" placeholder="Age">
+            <textarea name="description" rows="4">{{ dog.description }}</textarea>
+            <div class="update-delete-buttons">
+              <button type="submit" class="btn">Update</button>
+              <button type="submit" formaction="{{ url_for('delete_dog', dog_id=dog.id) }}" formmethod="get" class="btn">Delete</button>
+            </div>
+          </form>
+
+        </div>
+        {% else %}
+        <p>No dogs yet! 🐾</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

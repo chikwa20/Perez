@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Role - Save A Paw</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<button onclick="window.history.back()" class="back-btn">⬅ Back</button>
+
+    <div class="content">
+        <div class="form-container role-container">
+            <h2>Welcome!</h2>
+            <h2>Who are you?</h2>
+
+            <div class="role-buttons" style="display:flex; justify-content:center; gap:50px; margin-top:30px;">
+
+                <form action="{{ url_for('customer') }}" method="get">
+                    <button type="submit" class="btn role-btn">Customer</button>
+                </form>
+
+
+                <form action="{{ url_for('staff_login') }}" method="get">
+                    <button type="submit" class="btn role-btn">Staff</button>
+                </form>
+            </div>
+
+            {% if error %}
+                <p style="color:red; margin-top:10px;">{{ error }}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
