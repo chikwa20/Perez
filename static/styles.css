@@ -47,6 +47,16 @@ body {
     z-index: 200;
 }
 
+.top-right-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+/* Make sure .btn is your universal button style, e.g.: */
+
+
+
 
 header {
     position: absolute;
@@ -162,11 +172,12 @@ footer {
 
 .form-container {
     background: rgba(0,0,0,0.5);
-    padding: 50px 40px;
+    box-sizing: border-box; /* includes padding in width calculation */
+    padding: 50px 70px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     text-align: center;
-    width: 90%;
+    /*width: 90%;*/
     max-width: 400px;
     margin: auto;
 }
@@ -202,6 +213,9 @@ footer {
 }
 
 
+
+
+
 .dashboard-wrapper {
     display: flex;
     gap: 30px;
@@ -221,7 +235,7 @@ footer {
     width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 20px;
     position: sticky;
     top: 20px;
 }
@@ -266,6 +280,7 @@ footer {
 
 .dog-card h3, .dog-card p, .dog-card textarea {
     margin: 4px 0;
+    text-align: left;
 }
 
 
@@ -340,3 +355,600 @@ footer {
     gap: 10px;
     margin-top: 8px;
 }
+
+/* FORM-CONTAINER SPECIFIC FOR ADD DOG */
+.form-container h2 {
+    color: orange;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-container input,
+.form-container textarea,
+.form-container input[type="file"] {
+    display: block;
+    width: calc(100% - 20px); /* subtract left+right padding to make it fit */
+    margin: 10px auto; /* center horizontally */
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.form-container input::placeholder,
+.form-container textarea::placeholder {
+    color: #ddd;
+}
+
+.form-container button.save-btn {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 25px;
+    border: 2px solid orange;
+    background-color: orange;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button.save-btn:hover {
+    background-color: #ffcc33;
+    color: black;
+    transform: scale(1.05);
+}
+
+.center-img {
+    display: block;
+    margin: 8px auto 0 auto; /* top margin + auto left/right for centering */
+    border-radius: 8px;
+    width: 200px;
+}
+
+.clickable-text {
+    color: orange;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none; /* ensures no button-like background */
+    border: none;     /* no border */
+    font: inherit;    /* match surrounding text */
+    padding: 0;       /* remove extra spacing */
+}
+
+.role-selection {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.role-selection input[type="radio"] {
+    display: none;
+}
+
+.role-selection label.btn {
+    border: 2px solid white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    color: white;
+}
+
+.role-selection input[type="radio"]:checked + label.btn {
+    background-color: white;
+    color: black;
+    transform: scale(1.05);
+}
+
+
+
+
+/* Admin header */
+.admin-header {
+    background-color: #111; /* black rectangle */
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.admin-title {
+    display: inline-block;
+    margin-left: 20px;
+    color: orange;
+    font-size: 2rem;
+}
+
+/* Admin navigation buttons */
+.admin-nav {
+    display: flex;
+    gap: 15px;
+    padding: 20px 30px;
+}
+
+.admin-nav a {
+    color: white;
+    background-color: rgba(255,255,255,0.1);
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.admin-nav a:hover {
+    background-color: orange;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* Admin content cards */
+.admin-content {
+    display: flex;
+    gap: 20px;
+    padding: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.admin-card {
+    background: rgba(0,0,0,0.7);
+    border-radius: 12px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    text-align: left;
+    color: white;
+}
+
+.admin-card h3 {
+    margin-top: 0;
+    color: orange;
+}
+
+.admin-card p {
+    margin: 8px 0;
+}
+
+.admin-card form button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* No staff message */
+.no-staff {
+    color: white;
+    text-align: center;
+    width: 100%;
+}
+
+
+
+.transaction-table-wrapper {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+}
+
+
+
+.transaction-table-wrapper .table-header {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50; /* green header */
+    color: white;
+    border-radius: 5px;
+
+}
+
+.transaction-table {
+    width: 90%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.transaction-table th, .transaction-table td {
+    padding: 10px 74.25px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+
+
+.transaction-table th {
+    background-color: rgba(255,165,0,0.8);
+    color: black;
+}
+
+.transaction-table tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+
+
+
+
+.as-table-wrapper .table-header {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50; /* green header */
+    color: white;
+    border-radius: 5px;
+
+}
+
+.as-table {
+    width: 90%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.as-table-wrapper {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+}
+
+.as-table th, .as-table td {
+    padding: 10px 75.25px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+
+.as-table th {
+    background-color: rgba(255,165,0,0.8);
+    color: black;
+}
+
+.as-table tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.as-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+
+
+
+
+
+
+.acc-table-wrapper {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+}
+
+.acc-table-wrapper .table-header {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50; /* green header */
+    color: white;
+    border-radius: 5px;
+
+}
+
+.acc-table {
+    width: 90%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.acc-table th, .acc-table td {
+    padding: 25px 71px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+.acc-table th {
+    background-color: rgba(255,165,0,0.8);
+    color: black;
+}
+
+.acc-table tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.acc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+
+
+
+
+
+
+
+.do-table-wrapper {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+}
+
+.do-table-wrapper .table-header {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50; /* green header */
+    color: white;
+    border-radius: 5px;
+
+}
+
+.do-table {
+    width: 90%;
+    max-width: 1000px;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.do-table th, .do-table td {
+    padding: 10px 57.25px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    text-align: left;
+}
+
+.do-table th {
+    background-color: rgba(255,165,0,0.8);
+    color: black;
+}
+
+.do-table tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.do-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+
+
+
+
+
+
+
+
+.admin-header {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px 20px 20px 20px; /* top: 60px as you wanted */
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+/* Left: Admin Panel text */
+.header-left h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+/* Center: hidden links */
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.header-center a {
+    text-decoration: none;
+    color: white;
+    padding: 5px 20px;
+    transition: 0.3s;
+    opacity: 0.2; /* mostly invisible by default */
+}
+
+.header-center a:hover {
+    background-color: rgba(255,255,255,0.1);
+    opacity: 1;
+}
+
+/* Right: Logout button */
+.header-right .btn {
+    margin-right: 15px; /* gap from scrollbar */
+}
+
+
+
+
+.admin-header {
+    background-color: #111;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 60px 20px 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.admin-header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px 20px;
+    justify-content: center;
+}
+
+.stat-card {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    text-align: center;
+    width: 200px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    background: rgba(255,165,0,0.2);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.recent-section {
+    padding: 20px 40px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: white;
+}
+
+.data-table th {
+    background-color: rgba(255,165,0,0.2);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+
+
+.adopted-label {
+    background: #777;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+.stat-card, .card {
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    margin: 15px auto;
+    border-radius: 12px;
+    max-width: 150px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.approval-transaction-container {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 20px auto;
+    width: 90%;
+}
+
+
+.large-container {
+    background: black;
+    padding: 70px;
+    margin: 20px auto;
+    width: 90%;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* TABLE STYLING FOR PENDING STAFF */
+.large-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.large-container th,
+.large-container td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.large-container th {
+    background: black;
+    font-weight: bold;
+}
+
+.large-container tr:nth-child(even) {
+    background: black;
+}
+

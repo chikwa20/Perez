@@ -7,47 +7,62 @@
 </head>
 <body>
 
-
 <button onclick="window.location.href='{{ url_for('logout') }}'" class="back-btn">Logout</button>
 
 <section class="content">
   <div class="dashboard-wrapper">
 
+    <!-- LEFT BOX: Add Dog Form -->
     <div class="left-box">
       <h2>Welcome, {{ username }} 🐶</h2>
       <h3>Add a Dog</h3>
-      <form action="{{ url_for('add_dog') }}" method="POST">
+      <form action="{{ url_for('add_dog') }}" method="POST" enctype="multipart/form-data">
         <input type="text" name="name" placeholder="Dog Name" required>
         <input type="text" name="breed" placeholder="Breed">
         <input type="text" name="gender" placeholder="Gender">
         <input type="number" name="age" placeholder="Age">
         <textarea name="description" placeholder="Description" rows="4"></textarea>
+        <!-- NEW: File input for photo -->
+        <input type="file" name="photo" accept="image/*">
         <button type="submit" class="btn save-btn">Add Dog</button>
       </form>
     </div>
 
+    <!-- RIGHT BOX: Display All Dogs -->
     <div class="right-box">
       <h2>All Dogs</h2>
       <div class="dogs-scroll">
         {% for dog in dogs %}
         <div class="dog-card">
+
+
+          <!-- NEW: Show uploaded photo -->
+          {% if dog.photo %}
+  <img src="{{ url_for('static', filename=dog.photo) }}" alt="{{ dog.name }}" class="center-img">
+{% endif %}
+
+
           <p><strong>Name:</strong> {{ dog.name }}</p>
           <p><strong>Breed:</strong> {{ dog.breed or 'Unknown' }}</p>
-            <p><strong>Gender:</strong> {{ dog.gender or 'Unknown' }}</p>
+          <p><strong>Gender:</strong> {{ dog.gender or 'Unknown' }}</p>
           <p><strong>Age:</strong> {{ dog.age or 'N/A' }}</p>
 
 
-          <form action="{{ url_for('update_dog', dog_id=dog.id) }}" method="POST" class="inline-form">
+
+          <form action="{{ url_for('update_dog', dog_id=dog.id) }}" method="POST" class="inline-form" enctype="multipart/form-data">
             <input type="text" name="name" value="{{ dog.name }}" placeholder="Name">
             <input type="text" name="breed" value="{{ dog.breed }}" placeholder="Breed">
-              <input type="text" name="gender" value="{{ dog.gender }}" placeholder="Gender">
+            <input type="text" name="gender" value="{{ dog.gender }}" placeholder="Gender">
             <input type="number" name="age" value="{{ dog.age }}" placeholder="Age">
             <textarea name="description" rows="4">{{ dog.description }}</textarea>
+            <!-- Optional: allow changing photo on update -->
+            <input type="file" name="photo" accept="image/*">
             <div class="update-delete-buttons">
               <button type="submit" class="btn">Update</button>
               <button type="submit" formaction="{{ url_for('delete_dog', dog_id=dog.id) }}" formmethod="get" class="btn">Delete</button>
             </div>
           </form>
+
 
         </div>
         {% else %}

@@ -1,10 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>transaction</title>
+<meta charset="UTF-8">
+<title>Transactions - Save A Paw</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-#wala pa hehe
+
+<div class="admin-header">
+    <a href="{{ url_for('customer') }}" class="back-btn">Back</a>
+    <h1 class="admin-title"><br>Transactions</h1>
+</div>
+
+<div class="as-table-wrapper">
+    {% if transactions %}
+    <table class="as-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Dog Name</th>
+                <th>Adopter</th>
+                <th>Email</th>
+                <th>Description</th>
+                <th>Date/Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ transaction_index_map[tx.id] }}</td>
+                <td>{{ tx.dog.name }}</td>
+                <td>{{ tx.user.username }}</td>
+                <td>{{ tx.user.email }}</td>
+                <td>{{ tx.description }}</td>
+                <td>{{ tx.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-staff">No transactions yet.</p>
+    {% endif %}
+</div>
+
 </body>
 </html>

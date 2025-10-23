@@ -6,23 +6,53 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-<button onclick="window.history.back()" class="back-btn">⬅ Back</button>
+
+
+<!-- Header with Logout and My Adoptions button -->
+<div class="top-left-buttons">
+    <button onclick="window.location.href='{{ url_for('logout') }}'" class="btn">Logout</button>
+</div>
+
+<div class="top-right-buttons">
+    <button onclick="window.location.href='{{ url_for('transaction') }}'" class="btn">View My Adoptions</button>
+</div>
 
 <section class="content">
- <div class="customer-dog-container">
-    {% for dog in dogs %}
-    <div class="customer-dog-card">
-        <h3>{{ dog.name }}</h3>
-        <p>Breed: {{ dog.breed or 'Unknown' }}</p>
-        <p>Gender: {{dog.gender or 'Unknown' }}</p>
-        <p>Age: {{ dog.age or 'N/A' }}</p>
-        <p>{{ dog.description or '' }}</p>
-        <button class="btn save-btn">Adopt Now</button>
+    <!-- Customer Dog Cards -->
+    <div class="customer-dog-container">
+        {% for dog in dogs %}
+        <div class="customer-dog-card">
+
+            {% if dog.photo %}
+            <img src="{{ url_for('static', filename=dog.photo) }}"
+                 alt="{{ dog.name }}"
+                 class="center-img">
+            {% endif %}
+
+            <h3>{{ dog.name }}</h3>
+            <p>Breed: {{ dog.breed or 'Unknown' }}</p>
+            <p>Gender: {{ dog.gender or 'Unknown' }}</p>
+            <p>Age: {{ dog.age or 'N/A' }}</p>
+            <p>{{ dog.description or '' }}</p>
+
+            <!-- Adoption Logic -->
+            {% if dog.adopted %}
+                <p class="adopted-label">Already Adopted 🐾</p>
+            {% else %}
+                <form method="POST" action="{{ url_for('adopt_dog', dog_id=dog.id) }}">
+                    <button type="submit" class="btn save-btn">Adopt Now</button>
+                </form>
+            {% endif %}
+
+        </div>
+        {% else %}
+        <p>No dogs available! 🐾</p>
+        {% endfor %}
     </div>
-    {% else %}
-    <p>No dogs available! 🐾</p>
-    {% endfor %}
-</div>
+
+
+
 </section>
+
 </body>
 </html>

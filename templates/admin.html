@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel - Save A Paw</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<header class="admin-header">
+    <button class="back-btn" onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
+    <h1 class="admin-title"><br>Admin Panel</h1>
+</header>
+
+<!-- STATISTICS SECTION -->
+<section class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_users }}</h3>
+        <p>Total Users</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_customers }}</h3>
+        <p>Total Customers</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_staff }}</h3>
+        <p>Total Staff</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_dogs }}</h3>
+        <p>Total Dogs</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_transactions }}</h3>
+        <p>Total Transactions</p>
+    </div>
+</section>
+
+<!-- TRANSACTIONS TABLE -->
+<div class="transaction-table-wrapper">
+    <div class="table-header">Transactions</div>
+    {% if transactions %}
+    <table class="transaction-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Dog Name</th>
+                <th>Adopter</th>
+                <th>Email</th>
+                <th>Description</th>
+                <th>Date/Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ tx.dog.name }}</td>
+                <td>{{ tx.user.username }}</td>
+                <td>{{ tx.user.email }}</td>
+                <td>{{ tx.description }}</td>
+                <td>{{ tx.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-staff">No transactions yet.</p>
+    {% endif %}
+</div>
+
+<!-- ACCOUNTS TABLE -->
+<div class="acc-table-wrapper">
+    <div class="table-header">Accounts</div>
+    {% if users %}
+    <table class="acc-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Role</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.address }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                    {% if user.is_approved %}
+                        Approved
+                    {% else %}
+                        Pending
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-staff">No accounts found.</p>
+    {% endif %}
+</div>
+
+<!-- DOGS TABLE -->
+<div class="do-table-wrapper">
+    <div class="table-header">Dogs</div>
+    {% if dogs %}
+    <table class="do-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Breed</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>Description</th>
+                <th>Added By</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dog in dogs %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ dog.name }}</td>
+                <td>{{ dog.breed or 'Unknown' }}</td>
+                <td>{{ dog.gender or 'Unknown' }}</td>
+                <td>{{ dog.age or 'N/A' }}</td>
+                <td>{{ dog.description or '' }}</td>
+                <td>{{ dog.added_by }}</td>
+                <td>
+                    {% if dog.adopted %}
+                        Adopted
+                    {% else %}
+                        Available
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-staff">No dogs found.</p>
+    {% endif %}
+</div>
+
+<!-- DOG MANAGEMENT SECTION (Like Dashboard) -->
+<section class="content">
+  <div class="dashboard-wrapper">
+
+    <!-- LEFT BOX: Add Dog Form -->
+    <div class="left-box">
+      <h2>Welcome, {{ username }} 🐶</h2>
+      <h3>Add a Dog</h3>
+      <form action="{{ url_for('add_dog') }}" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Dog Name" required>
+        <input type="text" name="breed" placeholder="Breed">
+        <input type="text" name="gender" placeholder="Gender">
+        <input type="number" name="age" placeholder="Age">
+        <textarea name="description" placeholder="Description" rows="4"></textarea>
+        <input type="file" name="photo" accept="image/*">
+        <button type="submit" class="btn save-btn">Add Dog</button>
+      </form>
+    </div>
+
+    <!-- RIGHT BOX: Display All Dogs -->
+    <div class="right-box">
+      <h2>Manage Dogs</h2>
+      <div class="dogs-scroll">
+        {% for dog in dogs %}
+        <div class="dog-card">
+
+          {% if dog.photo %}
+            <img src="{{ url_for('static', filename=dog.photo) }}" alt="{{ dog.name }}" class="center-img">
+          {% endif %}
+
+          <p><strong>Name:</strong> {{ dog.name }}</p>
+          <p><strong>Breed:</strong> {{ dog.breed or 'Unknown' }}</p>
+          <p><strong>Gender:</strong> {{ dog.gender or 'Unknown' }}</p>
+          <p><strong>Age:</strong> {{ dog.age or 'N/A' }}</p>
+          <p><strong>Status:</strong> {{ 'Adopted' if dog.adopted else 'Available' }}</p>
+
+          <form action="{{ url_for('update_dog', dog_id=dog.id) }}" method="POST" class="inline-form" enctype="multipart/form-data">
+            <input type="text" name="name" value="{{ dog.name }}" placeholder="Name">
+            <input type="text" name="breed" value="{{ dog.breed }}" placeholder="Breed">
+            <input type="text" name="gender" value="{{ dog.gender }}" placeholder="Gender">
+            <input type="number" name="age" value="{{ dog.age }}" placeholder="Age">
+            <textarea name="description" rows="4">{{ dog.description }}</textarea>
+            <input type="file" name="photo" accept="image/*">
+            <div class="update-delete-buttons">
+              <button type="submit" class="btn">Update</button>
+              <button type="submit" formaction="{{ url_for('delete_dog', dog_id=dog.id) }}" formmethod="get" class="btn">Delete</button>
+            </div>
+          </form>
+
+        </div>
+        {% else %}
+        <p>No dogs yet! 🐾</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
